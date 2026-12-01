@@ -1,0 +1,27 @@
+[project]
+name = "tiny-inference"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Swapnil Chand", email = "swapnilchand51@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "torch>=2.15.0",
+    "transformers>=5.24.1",
+]
+
+[project.scripts]
+tiny-inference = "tiny_inference:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
